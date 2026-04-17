@@ -8,12 +8,12 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/joeltcook93/ftp-surf/internal/clock"
-	"github.com/joeltcook93/ftp-surf/internal/forecast"
-	"github.com/joeltcook93/ftp-surf/internal/ingest/nws"
-	"github.com/joeltcook93/ftp-surf/internal/local"
-	"github.com/joeltcook93/ftp-surf/internal/scoring"
-	"github.com/joeltcook93/ftp-surf/internal/store"
+	"github.com/joelcook/ftp-surf/internal/clock"
+	"github.com/joelcook/ftp-surf/internal/forecast"
+	"github.com/joelcook/ftp-surf/internal/ingest/nws"
+	"github.com/joelcook/ftp-surf/internal/local"
+	"github.com/joelcook/ftp-surf/internal/scoring"
+	"github.com/joelcook/ftp-surf/internal/store"
 )
 
 type nowResponse struct {

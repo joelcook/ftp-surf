@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/joeltcook93/ftp-surf/internal/bandit"
-	"github.com/joeltcook93/ftp-surf/internal/store"
+	"github.com/joelcook/ftp-surf/internal/bandit"
+	"github.com/joelcook/ftp-surf/internal/store"
 )
 
 type fakeSender struct {

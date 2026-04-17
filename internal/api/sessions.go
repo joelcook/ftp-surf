@@ -9,9 +9,9 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/joeltcook93/ftp-surf/internal/push"
-	"github.com/joeltcook93/ftp-surf/internal/scoring"
-	"github.com/joeltcook93/ftp-surf/internal/store"
+	"github.com/joelcook/ftp-surf/internal/push"
+	"github.com/joelcook/ftp-surf/internal/scoring"
+	"github.com/joelcook/ftp-surf/internal/store"
 )
 
 // Session is the wire shape for a row in GET /api/sessions.

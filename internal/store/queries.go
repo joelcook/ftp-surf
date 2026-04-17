@@ -4,7 +4,7 @@ import (
 	"context"
 	"database/sql"
 
-	"github.com/joeltcook93/ftp-surf/internal/tide"
+	"github.com/joelcook/ftp-surf/internal/tide"
 )
 
 type WindRow struct {

@@ -5,8 +5,8 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/joeltcook93/ftp-surf/internal/bandit"
-	"github.com/joeltcook93/ftp-surf/internal/store"
+	"github.com/joelcook/ftp-surf/internal/bandit"
+	"github.com/joelcook/ftp-surf/internal/store"
 )
 
 // peakArms mirrors internal/web's peakArms. Kept in sync by convention; a

@@ -3,7 +3,7 @@ package store
 import (
 	"context"
 
-	"github.com/joeltcook93/ftp-surf/internal/ingest/openmeteo"
+	"github.com/joelcook/ftp-surf/internal/ingest/openmeteo"
 )
 
 func (db *DB) UpsertWindForecast(ctx context.Context, runAt int64, rec openmeteo.WindRecord) error {

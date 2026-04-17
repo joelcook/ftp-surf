@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/joeltcook93/ftp-surf/internal/scoring"
+	"github.com/joelcook/ftp-surf/internal/scoring"
 )
 
 type Session struct {

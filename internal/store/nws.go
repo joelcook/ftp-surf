@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/joeltcook93/ftp-surf/internal/ingest/nws"
+	"github.com/joelcook/ftp-surf/internal/ingest/nws"
 )
 
 // UpsertNWSAlert is idempotent on alert ID. NWS alerts are immutable once

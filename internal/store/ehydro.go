@@ -5,7 +5,7 @@ import (
 	"database/sql"
 	"time"
 
-	"github.com/joeltcook93/ftp-surf/internal/ingest/ehydro"
+	"github.com/joelcook/ftp-surf/internal/ingest/ehydro"
 )
 
 // UpsertEHydroSurvey is idempotent on job_id. Surveys are immutable once

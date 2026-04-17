@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/joeltcook93/ftp-surf/internal/store"
+	"github.com/joelcook/ftp-surf/internal/store"
 )
 
 // rewardWindow is how far before/after a logged session we look for a push

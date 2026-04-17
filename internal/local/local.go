@@ -9,7 +9,7 @@ package local
 import (
 	"time"
 
-	"github.com/joeltcook93/ftp-surf/internal/clock"
+	"github.com/joelcook/ftp-surf/internal/clock"
 )
 
 // ParkAccess returns "pass" when the state park's public gate isn't open

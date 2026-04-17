@@ -3,7 +3,7 @@ package store
 import (
 	"context"
 
-	"github.com/joeltcook93/ftp-surf/internal/ingest/coops"
+	"github.com/joelcook/ftp-surf/internal/ingest/coops"
 )
 
 func (db *DB) UpsertTidePrediction(ctx context.Context, rec coops.TidePrediction, fetchedAt int64) error {

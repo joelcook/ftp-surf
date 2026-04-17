@@ -1,4 +1,4 @@
-module github.com/joeltcook93/ftp-surf
+module github.com/joelcook/ftp-surf
 
 go 1.26.2
 

@@ -18,15 +18,15 @@ import (
 	"strings"
 	"time"
 
-	"github.com/joeltcook93/ftp-surf/internal/bandit"
-	"github.com/joeltcook93/ftp-surf/internal/clock"
-	"github.com/joeltcook93/ftp-surf/internal/forecast"
-	"github.com/joeltcook93/ftp-surf/internal/ingest/nws"
-	"github.com/joeltcook93/ftp-surf/internal/local"
-	"github.com/joeltcook93/ftp-surf/internal/push"
-	"github.com/joeltcook93/ftp-surf/internal/scoring"
-	"github.com/joeltcook93/ftp-surf/internal/store"
-	"github.com/joeltcook93/ftp-surf/internal/tide"
+	"github.com/joelcook/ftp-surf/internal/bandit"
+	"github.com/joelcook/ftp-surf/internal/clock"
+	"github.com/joelcook/ftp-surf/internal/forecast"
+	"github.com/joelcook/ftp-surf/internal/ingest/nws"
+	"github.com/joelcook/ftp-surf/internal/local"
+	"github.com/joelcook/ftp-surf/internal/push"
+	"github.com/joelcook/ftp-surf/internal/scoring"
+	"github.com/joelcook/ftp-surf/internal/store"
+	"github.com/joelcook/ftp-surf/internal/tide"
 )
 
 // peakArms is the action space for the peak-recommendation bandit. Must match

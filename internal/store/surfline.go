@@ -4,7 +4,7 @@ import (
 	"context"
 	"database/sql"
 
-	"github.com/joeltcook93/ftp-surf/internal/ingest/surfline"
+	"github.com/joelcook/ftp-surf/internal/ingest/surfline"
 )
 
 type SurflineRatingRow struct {

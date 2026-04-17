@@ -5,7 +5,7 @@ import (
 	"database/sql"
 	"time"
 
-	"github.com/joeltcook93/ftp-surf/internal/bandit"
+	"github.com/joelcook/ftp-surf/internal/bandit"
 )
 
 // BanditScope namespaces arms so "peak" and future scopes (notification etc)

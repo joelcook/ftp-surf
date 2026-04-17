@@ -8,10 +8,10 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/joeltcook93/ftp-surf/internal/clock"
-	"github.com/joeltcook93/ftp-surf/internal/scoring"
-	"github.com/joeltcook93/ftp-surf/internal/store"
-	"github.com/joeltcook93/ftp-surf/internal/tide"
+	"github.com/joelcook/ftp-surf/internal/clock"
+	"github.com/joelcook/ftp-surf/internal/scoring"
+	"github.com/joelcook/ftp-surf/internal/store"
+	"github.com/joelcook/ftp-surf/internal/tide"
 )
 
 const metersToFeet = 3.28084

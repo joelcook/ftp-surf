@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/joeltcook93/ftp-surf/internal/clock"
+	"github.com/joelcook/ftp-surf/internal/clock"
 )
 
 // at builds a time at the given local (Eastern) weekday and hour. Uses a

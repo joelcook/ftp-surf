@@ -3,7 +3,7 @@ package push
 import (
 	"context"
 
-	"github.com/joeltcook93/ftp-surf/internal/apns"
+	"github.com/joelcook/ftp-surf/internal/apns"
 )
 
 // APNsSender adapts *apns.Sender to the push.Sender interface.

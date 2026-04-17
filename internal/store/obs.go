@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/joeltcook93/ftp-surf/internal/ingest/ndbc"
+	"github.com/joelcook/ftp-surf/internal/ingest/ndbc"
 )
 
 func (db *DB) UpsertBuoyRealtime(ctx context.Context, rec ndbc.RealtimeRecord, fetchedAt int64) error {

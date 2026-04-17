@@ -8,8 +8,8 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"github.com/joeltcook93/ftp-surf/internal/forecast"
-	"github.com/joeltcook93/ftp-surf/internal/store"
+	"github.com/joelcook/ftp-surf/internal/forecast"
+	"github.com/joelcook/ftp-surf/internal/store"
 )
 
 type Server struct {

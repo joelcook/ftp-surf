@@ -10,9 +10,9 @@ import (
 	"log"
 	"time"
 
-	"github.com/joeltcook93/ftp-surf/internal/bandit"
-	"github.com/joeltcook93/ftp-surf/internal/scoring"
-	"github.com/joeltcook93/ftp-surf/internal/store"
+	"github.com/joelcook/ftp-surf/internal/bandit"
+	"github.com/joelcook/ftp-surf/internal/scoring"
+	"github.com/joelcook/ftp-surf/internal/store"
 )
 
 // minScoreEligible is the score floor below which we don't even consult the

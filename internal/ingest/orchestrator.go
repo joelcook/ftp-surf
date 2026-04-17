@@ -8,13 +8,13 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/joeltcook93/ftp-surf/internal/ingest/coops"
-	"github.com/joeltcook93/ftp-surf/internal/ingest/ehydro"
-	"github.com/joeltcook93/ftp-surf/internal/ingest/ndbc"
-	"github.com/joeltcook93/ftp-surf/internal/ingest/nws"
-	"github.com/joeltcook93/ftp-surf/internal/ingest/openmeteo"
-	"github.com/joeltcook93/ftp-surf/internal/ingest/surfline"
-	"github.com/joeltcook93/ftp-surf/internal/store"
+	"github.com/joelcook/ftp-surf/internal/ingest/coops"
+	"github.com/joelcook/ftp-surf/internal/ingest/ehydro"
+	"github.com/joelcook/ftp-surf/internal/ingest/ndbc"
+	"github.com/joelcook/ftp-surf/internal/ingest/nws"
+	"github.com/joelcook/ftp-surf/internal/ingest/openmeteo"
+	"github.com/joelcook/ftp-surf/internal/ingest/surfline"
+	"github.com/joelcook/ftp-surf/internal/store"
 )
 
 type Config struct {
