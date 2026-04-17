@@ -1,0 +1,8 @@
+*.db
+*.db-shm
+*.db-wal
+dev.db*
+/bin
+/tmp
+.env
+.DS_Store

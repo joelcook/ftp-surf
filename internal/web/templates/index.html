@@ -1,0 +1,339 @@
+{{define "index.html"}}{{template "base" .}}{{end}}
+{{define "title"}}Now · FP Surf{{end}}
+{{define "content"}}
+{{if not .HasForecast}}
+<div class="rounded-2xl bg-tertiary-container p-6 text-tertiary">
+  <p class="font-headline font-semibold text-lg">No forecast yet.</p>
+  <p class="font-label text-sm mt-1">Run the ingest cycle — <code class="font-mono bg-surface-container-lowest/70 px-1.5 py-0.5 rounded">./server -ingest-now</code> then <code class="font-mono bg-surface-container-lowest/70 px-1.5 py-0.5 rounded">-forecast-now</code> — or wait for the next tick.</p>
+</div>
+{{else}}
+{{ $c := .Current }}
+{{ $cj := .CurrentJSON }}
+{{ $stars := stars $c.Score }}
+
+<div x-data="fpApp()" x-init="init()" class="space-y-10">
+
+  <!-- Hero: gradient backdrop + glass card -->
+  <section class="relative -mx-4">
+    <div class="relative h-[360px] sm:h-[440px] overflow-hidden sm:rounded-b-[2.5rem]">
+      <div class="absolute inset-0 bg-gradient-to-br from-primary via-primary-dim to-secondary"></div>
+      <!-- subtle horizon glow -->
+      <div class="absolute inset-x-0 top-1/2 h-40 bg-gradient-to-b from-white/10 to-transparent blur-2xl"></div>
+      <svg class="absolute bottom-0 inset-x-0 w-full h-40 text-surface/30" viewBox="0 0 1200 200" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+        <path d="M0,120 C150,180 300,60 450,100 C600,140 750,40 900,80 C1050,120 1200,60 1200,80 L1200,200 L0,200 Z"></path>
+      </svg>
+    </div>
+
+    <div class="absolute bottom-6 inset-x-4 sm:inset-x-8">
+      <div class="bg-surface/85 backdrop-blur-2xl rounded-3xl p-6 shadow-ambient">
+        <div class="flex items-start justify-between gap-4">
+          <div class="min-w-0">
+            <h2 class="font-headline text-2xl sm:text-3xl font-bold tracking-tight text-primary truncate">Fort Pierce Inlet</h2>
+            <p class="font-label text-[11px] text-on-surface-variant uppercase tracking-widest mt-0.5">
+              Live · {{fmtLocal $c.Ts "Mon 3:04 PM"}}
+            </p>
+          </div>
+          <div x-show="$store.ui.expert" x-cloak class="text-right shrink-0">
+            <div class="font-headline text-3xl font-bold tabular-nums text-primary leading-none">{{$c.Score}}</div>
+            <div class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">
+              local · gen {{$c.Generic}} · {{signed (sub $c.Score $c.Generic)}}
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-3 flex items-center gap-0.5">
+          {{range $i := iter 5}}
+            <span class="material-symbols-outlined text-[26px] {{if lt $i $stars}}text-primary ms-fill{{else}}text-outline-variant/70{{end}}">star</span>
+          {{end}}
+          <span class="font-headline font-semibold text-on-surface ml-2">{{label $c.Score}}</span>
+        </div>
+
+        <div class="mt-3 flex flex-wrap gap-1.5">
+          {{if eq (parkAccess $c.Ts) "pass"}}
+          <span class="px-2 py-0.5 rounded-full font-label text-[11px] font-semibold bg-primary-container text-on-primary-container">
+            Pass-holders only
+          </span>
+          {{end}}
+          {{if .CurrentLit.Risk}}
+          <span class="px-2 py-0.5 rounded-full font-label text-[11px] font-semibold {{if eq .CurrentLit.Risk "warning"}}bg-error/15 text-error{{else}}bg-tertiary-container text-tertiary{{end}}">
+            ⚡ {{.CurrentLit.Event}}
+          </span>
+          {{end}}
+          {{if .HasSurfline}}{{if .CurrentSL.Key}}
+          <span class="px-2 py-0.5 rounded-full font-label text-[11px] font-semibold bg-surface-container-high text-on-surface-variant">
+            Surfline · {{sfLabel .CurrentSL.Key}}
+          </span>
+          {{end}}{{end}}
+        </div>
+
+        <div class="mt-5 grid grid-cols-3 divide-x divide-outline-variant/25">
+          <div class="flex flex-col items-center px-2 gap-1">
+            <span class="font-label text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant">Swell</span>
+            <span class="material-symbols-outlined text-primary text-[22px] ms-fill transition-transform"
+                  style="transform: rotate({{arrowDeg $c.SwellDirDeg}}deg)"
+                  title="Swell from {{cardinal $c.SwellDirDeg}} → moving {{cardinalTo $c.SwellDirDeg}}">navigation</span>
+            <div class="font-headline font-bold text-xl text-on-surface tabular-nums">
+              {{printf "%.1f" $c.SwellHFt}}<span class="text-sm font-medium text-on-surface-variant">ft</span>
+            </div>
+            <div class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">
+              {{printf "%.0f" $c.SwellPS}}s · {{cardinal $c.SwellDirDeg}}
+            </div>
+          </div>
+          <div class="flex flex-col items-center px-2 gap-1">
+            <span class="font-label text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant">Wind</span>
+            <span class="material-symbols-outlined text-primary text-[22px] ms-fill transition-transform"
+                  style="transform: rotate({{arrowDeg $c.WindDir}}deg)"
+                  title="Wind from {{cardinal $c.WindDir}} → blowing {{cardinalTo $c.WindDir}}">navigation</span>
+            <div class="font-headline font-bold text-xl text-on-surface tabular-nums">
+              {{printf "%.0f" $c.WindKt}}<span class="text-sm font-medium text-on-surface-variant">kt</span>
+            </div>
+            <div class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">from {{cardinal $c.WindDir}}</div>
+          </div>
+          <div class="flex flex-col items-center px-2 gap-1">
+            <span class="font-label text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant">Tide</span>
+            <span class="material-symbols-outlined text-primary text-[22px] ms-fill">water</span>
+            <div class="font-headline font-bold text-xl text-on-surface tabular-nums">
+              {{printf "%.1f" $c.TideFt}}<span class="text-sm font-medium text-on-surface-variant">ft</span>
+            </div>
+            <div class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">
+              {{if .Tide.Ok}}{{.Tide.Trend}}{{else}}tide{{end}}
+            </div>
+          </div>
+        </div>
+
+        {{if .Tide.Ok}}
+        <div class="mt-4 flex items-center justify-between gap-2 rounded-2xl bg-surface-container-low/60 px-3 py-2">
+          <div class="flex flex-col items-center flex-1 min-w-0">
+            <div class="flex items-center gap-1 font-label text-[10px] uppercase tracking-widest text-on-surface-variant">
+              <span class="material-symbols-outlined text-[14px]">arrow_downward</span>
+              <span>prev low</span>
+            </div>
+            <div class="font-headline font-semibold text-sm text-on-surface mt-0.5 truncate">
+              {{fmtLocal .Tide.PrevLow.Time "3:04 PM"}}
+            </div>
+            <div class="font-label text-[10px] text-on-surface-variant tabular-nums">
+              {{printf "%.1f" .Tide.PrevLow.Level}}ft
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant/50 text-[16px]">chevron_right</span>
+          <div class="flex flex-col items-center flex-1 min-w-0">
+            <div class="font-label text-[10px] uppercase tracking-widest text-primary">now</div>
+            <div class="font-headline font-semibold text-sm text-on-surface mt-0.5 truncate tabular-nums">
+              {{printf "%.1f" .Tide.CurLevelFt}}ft
+            </div>
+            <div class="font-label text-[10px] text-on-surface-variant">
+              {{.Tide.Trend}}
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-variant/50 text-[16px]">chevron_right</span>
+          <div class="flex flex-col items-center flex-1 min-w-0">
+            <div class="flex items-center gap-1 font-label text-[10px] uppercase tracking-widest text-on-surface-variant">
+              <span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+              <span>next high</span>
+            </div>
+            <div class="font-headline font-semibold text-sm text-on-surface mt-0.5 truncate">
+              {{fmtLocal .Tide.NextHigh.Time "3:04 PM"}}
+            </div>
+            <div class="font-label text-[10px] text-on-surface-variant tabular-nums">
+              {{printf "%.1f" .Tide.NextHigh.Level}}ft
+            </div>
+          </div>
+        </div>
+        {{end}}
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming forecast -->
+  <section>
+    <div class="flex items-baseline justify-between mb-5 px-1">
+      <h3 class="font-headline text-xl font-bold text-on-surface">Upcoming Forecast</h3>
+      <a href="/forecast" class="font-label text-[11px] font-semibold uppercase tracking-wider text-primary hover:text-primary-dim">7-day →</a>
+    </div>
+
+    <div class="flex flex-col gap-4">
+      {{range $i, $d := .Days}}
+      <div class="bg-surface-container-lowest rounded-2xl p-5 shadow-ambient-sm">
+        <div class="flex items-start justify-between gap-4">
+          <div class="min-w-0">
+            <h4 class="font-headline font-bold text-lg {{if eq $i 0}}text-primary{{else}}text-on-surface{{end}}">{{$d.DayLabel}}</h4>
+            <p class="font-label text-xs text-on-surface-variant mt-0.5">
+              {{if $d.PeakLabel}}{{$d.PeakLabel}}{{end}}{{if $d.SwellRange}} · {{$d.SwellRange}}{{end}}
+            </p>
+          </div>
+          <div class="flex items-center gap-0.5 shrink-0">
+            {{range $j := iter 5}}
+              <span class="material-symbols-outlined text-[20px] {{if lt $j $d.Stars}}text-secondary ms-fill{{else}}text-outline-variant/60{{end}}">star</span>
+            {{end}}
+          </div>
+        </div>
+
+        <div class="mt-5 pt-5" style="border-top: 1px solid rgba(173,180,172,0.18);">
+          {{if $d.Key3hr}}
+          <div class="grid grid-cols-4 gap-2">
+            {{range $h := $d.Key3hr}}
+              {{if $h.Placeholder}}
+                <div class="flex flex-col items-center text-center py-3 px-1.5 rounded-xl opacity-40 gap-2" aria-hidden="true">
+                  <span class="font-label text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant">{{$h.HourLabel}}</span>
+                  <div class="flex items-center gap-0.5">
+                    {{range $k := iter 5}}<span class="material-symbols-outlined text-[12px] text-outline-variant/40">star</span>{{end}}
+                  </div>
+                  <div class="w-full flex flex-col items-center gap-0.5 pt-1" style="border-top: 1px solid rgba(173,180,172,0.18);">
+                    <span class="font-label text-[8px] font-semibold uppercase tracking-widest text-on-surface-variant/70">Swell</span>
+                    <span class="font-label text-xs text-on-surface-variant">—</span>
+                  </div>
+                  <div class="w-full flex flex-col items-center gap-0.5">
+                    <span class="font-label text-[8px] font-semibold uppercase tracking-widest text-on-surface-variant/70">Wind</span>
+                    <span class="font-label text-xs text-on-surface-variant">—</span>
+                  </div>
+                  <div class="w-full flex flex-col items-center gap-0.5">
+                    <span class="font-label text-[8px] font-semibold uppercase tracking-widest text-on-surface-variant/70">Tide</span>
+                    <span class="font-label text-xs text-on-surface-variant">—</span>
+                  </div>
+                </div>
+              {{else}}
+                <button
+                  @click="openHour({{$h.Ts}})"
+                  class="flex flex-col items-center text-center py-3 px-1.5 rounded-xl {{if $h.IsNow}}bg-primary/10 ring-2 ring-primary/60{{else}}hover:bg-surface-container-low{{end}} transition-colors gap-2">
+                  <span class="font-label text-[10px] font-semibold uppercase tracking-wider {{if $h.IsNow}}text-primary{{else}}text-on-surface-variant{{end}}">{{if $h.IsNow}}NOW · {{end}}{{$h.HourLabel}}</span>
+
+                  <div class="flex items-center gap-0.5">
+                    {{range $k := iter 5}}
+                      <span class="material-symbols-outlined text-[12px] {{if lt $k $h.Stars}}text-secondary ms-fill{{else}}text-outline-variant/50{{end}}">star</span>
+                    {{end}}
+                  </div>
+
+                  <div class="w-full flex flex-col items-center gap-0.5 pt-1" style="border-top: 1px solid rgba(173,180,172,0.18);">
+                    <span class="font-label text-[8px] font-semibold uppercase tracking-widest text-on-surface-variant/70">Swell</span>
+                    <div class="flex items-center justify-center gap-1">
+                      <span class="material-symbols-outlined text-primary text-[13px] ms-fill" style="transform: rotate({{arrowDeg $h.SwellDirDeg}}deg)" aria-hidden="true">navigation</span>
+                      <span class="font-headline font-bold text-base text-on-surface">{{printf "%.0f" $h.SwellHFt}}</span><span class="font-label text-[10px] text-on-surface-variant">ft · {{printf "%.0f" $h.SwellPS}}s</span>
+                    </div>
+                  </div>
+
+                  <div class="w-full flex flex-col items-center gap-0.5">
+                    <span class="font-label text-[8px] font-semibold uppercase tracking-widest text-on-surface-variant/70">Wind</span>
+                    <div class="flex items-center justify-center gap-1">
+                      <span class="material-symbols-outlined text-primary text-[13px] ms-fill" style="transform: rotate({{arrowDeg $h.WindDirDeg}}deg)" aria-hidden="true">navigation</span>
+                      <span class="font-label text-[11px] font-semibold text-on-surface tabular-nums">{{printf "%.0f" $h.WindKt}}<span class="font-normal text-on-surface-variant">kt</span></span>
+                    </div>
+                  </div>
+
+                  <div class="w-full flex flex-col items-center gap-0.5">
+                    <span class="font-label text-[8px] font-semibold uppercase tracking-widest text-on-surface-variant/70">Tide</span>
+                    <span class="font-label text-[11px] font-semibold text-on-surface tabular-nums">{{printf "%.1f" $h.TideFt}}<span class="font-normal text-on-surface-variant">ft</span></span>
+                  </div>
+
+                  <span x-show="$store.ui.expert" x-cloak class="font-label text-[10px] text-on-surface-variant">{{$h.Score}}</span>
+                </button>
+              {{end}}
+            {{end}}
+          </div>
+          {{else}}
+          <p class="font-label text-xs text-on-surface-variant text-center py-2">No forecast data yet.</p>
+          {{end}}
+        </div>
+      </div>
+      {{end}}
+    </div>
+  </section>
+
+  <!-- Best windows -->
+  {{if .BestWindows}}
+  <section>
+    <h3 class="font-headline text-xl font-bold text-on-surface mb-5 px-1">Best windows</h3>
+    <div class="flex flex-col gap-3">
+      {{range .BestWindows}}
+      <div class="bg-surface-container-lowest rounded-2xl p-4 shadow-ambient-sm flex items-center justify-between gap-4">
+        <div class="min-w-0">
+          <div class="font-headline font-semibold text-on-surface">{{fmtLocal .Start "Mon 3pm"}} → {{fmtLocal .End "3pm"}}</div>
+          <div class="font-label text-xs text-on-surface-variant mt-0.5">
+            {{.Hours}}h · {{label .Peak}}
+            {{if eq (parkAccess .Start) "pass"}}<span class="ml-1 inline-flex px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container text-[10px] font-semibold">Pass</span>{{end}}
+          </div>
+        </div>
+        <div class="text-right shrink-0">
+          <div class="flex items-center gap-0.5 justify-end">
+            {{ $ps := stars .Peak }}
+            {{range $k := iter 5}}
+              <span class="material-symbols-outlined text-[18px] {{if lt $k $ps}}text-secondary ms-fill{{else}}text-outline-variant/60{{end}}">star</span>
+            {{end}}
+          </div>
+          <div x-show="$store.ui.expert" x-cloak class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">peak {{.Peak}}</div>
+        </div>
+      </div>
+      {{end}}
+    </div>
+  </section>
+  {{end}}
+
+  <!-- Expert view: mode switcher + 24h hourly strip -->
+  <section x-show="$store.ui.expert" x-cloak x-data="{ mode: 'local' }" class="space-y-3">
+    <div class="flex items-baseline justify-between px-1">
+      <h3 class="font-headline text-xl font-bold text-on-surface">Next 24 hours</h3>
+      <div class="font-label text-[10px] text-on-surface-variant">expert view</div>
+    </div>
+    <div class="inline-flex rounded-lg bg-surface-container-low font-label text-[11px] overflow-hidden">
+      <button @click="mode='local'" :class="mode==='local' ? 'bg-primary text-on-primary' : 'text-on-surface-variant hover:bg-surface-container'" class="px-3 py-1.5 font-semibold">Local</button>
+      <button @click="mode='generic'" :class="mode==='generic' ? 'bg-primary text-on-primary' : 'text-on-surface-variant hover:bg-surface-container'" class="px-3 py-1.5 font-semibold">Generic</button>
+      <button @click="mode='delta'" :class="mode==='delta' ? 'bg-primary text-on-primary' : 'text-on-surface-variant hover:bg-surface-container'" class="px-3 py-1.5 font-semibold">Δ gen</button>
+      {{if .HasSurfline}}
+      <button @click="mode='surfline'" :class="mode==='surfline' ? 'bg-primary text-on-primary' : 'text-on-surface-variant hover:bg-surface-container'" class="px-3 py-1.5 font-semibold">Surfline</button>
+      {{end}}
+    </div>
+    <div class="grid grid-cols-12 gap-1">
+      {{ $sl := .Surfline }}
+      {{ $lit := .Lightning }}
+      {{range .Next24}}
+        {{ $cell := index $sl .Ts.Unix }}
+        {{ $l := index $lit .Ts.Unix }}
+        {{ $delta := sub .Score .Generic }}
+        <button
+          @click="openHour({{.Ts.Unix}})"
+          class="group relative aspect-[3/4] rounded-md overflow-hidden focus:outline-none focus:ring-2 focus:ring-primary/60">
+          <span x-show="mode==='local'" class="absolute inset-0 flex items-center justify-center text-xs font-headline font-bold {{scoreColor .Score}}">{{.Score}}</span>
+          <span x-show="mode==='generic'" x-cloak class="absolute inset-0 flex items-center justify-center text-xs font-headline font-bold {{scoreColor .Generic}}">{{.Generic}}</span>
+          <span x-show="mode==='delta'" x-cloak class="absolute inset-0 flex items-center justify-center text-xs font-headline font-bold {{deltaClass $delta}}">{{signed $delta}}</span>
+          {{if $cell.Key}}
+          <span x-show="mode==='surfline'" x-cloak class="absolute inset-0 flex items-center justify-center text-xs font-headline font-bold {{sfColor $cell.Key}}">{{sfApprox $cell.Key}}</span>
+          {{else}}
+          <span x-show="mode==='surfline'" x-cloak class="absolute inset-0 flex items-center justify-center text-xs font-headline text-on-surface-variant bg-surface-container">—</span>
+          {{end}}
+          <span class="absolute top-0.5 left-1 text-[9px] font-label text-white/80 mix-blend-overlay">{{fmtLocal .Ts "3pm"}}</span>
+          {{if $l.Risk}}<span class="absolute top-0 right-0.5 text-[9px] {{if eq $l.Risk "warning"}}text-rose-200{{else}}text-amber-200{{end}}">⚡</span>{{end}}
+        </button>
+      {{end}}
+    </div>
+    <div class="font-label text-[10px] text-on-surface-variant">
+      Computed {{.ComputedAgoMin}}m ago · coeffs {{$c.CoeffsVersion}}
+    </div>
+  </section>
+
+  {{template "drawer" .}}
+</div>
+
+<script id="forecast-payload" type="application/json">{{json .HoursPayload}}</script>
+<script>
+  function fpApp() {
+    return {
+      hours: [],
+      drawer: false,
+      active: null,
+      init() {
+        const el = document.getElementById('forecast-payload');
+        this.hours = el ? JSON.parse(el.textContent) : [];
+      },
+      openHour(ts) {
+        this.active = this.hours.find(h => h.ts === ts);
+        if (this.active) this.drawer = true;
+      },
+      closeDrawer() {
+        this.drawer = false;
+        setTimeout(() => { this.active = null; }, 200);
+      },
+    };
+  }
+</script>
+{{end}}
+{{end}}

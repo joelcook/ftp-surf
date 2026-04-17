@@ -1,0 +1,26 @@
+{{define "factor_chips"}}
+<div class="py-3 bg-white dark:bg-slate-900">
+  <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Base</div>
+  <div class="font-semibold tabular-nums text-slate-900 dark:text-slate-100">{{printf "%.1f" .Base}}</div>
+</div>
+<div class="py-3 bg-white dark:bg-slate-900">
+  <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Jetty</div>
+  <div class="font-semibold tabular-nums {{factorTone .Jetty}}">{{printf "%.2f" .Jetty}}</div>
+</div>
+<div class="py-3 bg-white dark:bg-slate-900">
+  <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Tide</div>
+  <div class="font-semibold tabular-nums {{factorTone .Tide}}">{{printf "%.2f" .Tide}}</div>
+</div>
+<div class="py-3 bg-white dark:bg-slate-900">
+  <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Wind</div>
+  <div class="font-semibold tabular-nums {{factorTone .Wind}}">{{printf "%.2f" .Wind}}</div>
+</div>
+<div class="py-3 bg-white dark:bg-slate-900">
+  <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Shadow</div>
+  <div class="font-semibold tabular-nums {{factorTone .Shadow}}">{{printf "%.2f" .Shadow}}</div>
+</div>
+<div class="py-3 bg-white dark:bg-slate-900">
+  <div class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Bar</div>
+  <div class="font-semibold tabular-nums {{factorTone .Bar}}">{{printf "%.2f" .Bar}}</div>
+</div>
+{{end}}

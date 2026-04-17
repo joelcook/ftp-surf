@@ -1,0 +1,41 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "urn:oid:2.49.0.1.840.0.severe-tstm-1",
+        "event": "Severe Thunderstorm Warning",
+        "severity": "Severe",
+        "headline": "Severe Thunderstorm Warning issued April 17 at 3:45PM EDT until April 17 at 4:30PM EDT by NWS Melbourne FL",
+        "onset": "2026-04-17T15:45:00-04:00",
+        "expires": "2026-04-17T16:30:00-04:00",
+        "ends": "2026-04-17T16:30:00-04:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "urn:oid:2.49.0.1.840.0.severe-tstm-watch-1",
+        "event": "Severe Thunderstorm Watch",
+        "severity": "Moderate",
+        "headline": "Severe Thunderstorm Watch in effect until 10 PM EDT",
+        "onset": "2026-04-17T14:00:00-04:00",
+        "expires": "2026-04-17T22:00:00-04:00",
+        "ends": "2026-04-17T22:00:00-04:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "urn:oid:2.49.0.1.840.0.fog",
+        "event": "Dense Fog Advisory",
+        "severity": "Minor",
+        "headline": "Dense Fog Advisory",
+        "onset": "2026-04-17T05:00:00-04:00",
+        "expires": "2026-04-17T09:00:00-04:00",
+        "ends": "2026-04-17T09:00:00-04:00"
+      }
+    }
+  ]
+}

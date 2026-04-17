@@ -1,0 +1,102 @@
+{{define "drawer"}}
+<!-- Factor drawer modal. Fed by the page-level Alpine app() from the
+     HoursPayload JSON blob — no network round-trip. -->
+<div
+  x-show="drawer"
+  x-cloak
+  x-transition.opacity
+  @keydown.escape.window="closeDrawer()"
+  @click.self="closeDrawer()"
+  class="fixed inset-0 z-50 bg-on-surface/30 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
+  <div
+    class="w-full sm:max-w-md bg-surface-container-lowest rounded-3xl shadow-ambient p-6 relative"
+    @click.stop>
+    <button
+      @click="closeDrawer()"
+      class="absolute top-4 right-4 text-on-surface-variant hover:text-on-surface p-1">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+    <template x-if="active">
+      <div>
+        <div class="font-label text-[11px] uppercase tracking-widest text-on-surface-variant" x-text="active.ts_label"></div>
+        <div class="mt-1 flex items-baseline gap-3">
+          <div x-show="$store.ui.expert" x-cloak class="font-headline text-4xl font-bold tabular-nums text-primary" x-text="active.score"></div>
+          <div class="flex items-center gap-0.5">
+            <template x-for="i in 5" :key="i">
+              <span
+                class="material-symbols-outlined text-[22px]"
+                :class="i <= active.stars ? 'text-primary ms-fill' : 'text-outline-variant'"
+                >star</span>
+            </template>
+          </div>
+          <div class="font-headline font-semibold text-on-surface" x-text="active.label"></div>
+        </div>
+
+        <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] font-label">
+          <template x-if="active.park_access === 'pass'">
+            <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-semibold">Pass-holders only</span>
+          </template>
+          <template x-if="active.lightning_risk">
+            <span
+              class="px-2 py-0.5 rounded-full font-semibold"
+              :class="active.lightning_risk === 'warning' ? 'bg-error/15 text-error' : 'bg-tertiary-container text-tertiary'"
+              x-text="'⚡ ' + active.lightning_event"></span>
+          </template>
+          <template x-if="active.surfline_label">
+            <span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-semibold">
+              Surfline · <span x-text="active.surfline_label"></span>
+            </span>
+          </template>
+        </div>
+
+        <div class="mt-5 grid grid-cols-3 gap-3 text-center">
+          <div class="rounded-xl bg-surface-container-low p-3">
+            <div class="font-label text-[10px] uppercase tracking-wider text-on-surface-variant">Swell</div>
+            <div class="font-headline font-semibold text-sm mt-0.5" x-text="active.swell_label"></div>
+          </div>
+          <div class="rounded-xl bg-surface-container-low p-3">
+            <div class="font-label text-[10px] uppercase tracking-wider text-on-surface-variant">Wind</div>
+            <div class="font-headline font-semibold text-sm mt-0.5" x-text="active.wind_label"></div>
+          </div>
+          <div class="rounded-xl bg-surface-container-low p-3">
+            <div class="font-label text-[10px] uppercase tracking-wider text-on-surface-variant">Tide</div>
+            <div class="font-headline font-semibold text-sm mt-0.5" x-text="active.tide_label"></div>
+          </div>
+        </div>
+
+        <div x-show="$store.ui.expert" x-cloak class="mt-5">
+          <div class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant mb-2">Factors</div>
+          <div class="space-y-1.5">
+            <template x-for="f in active.factors" :key="f.name">
+              <div class="flex items-center gap-3 text-[12px]">
+                <div class="font-label font-semibold w-16 text-on-surface-variant" x-text="f.name"></div>
+                <div class="flex-1 h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+                  <div
+                    class="h-full rounded-full"
+                    :class="f.tone === 'up' ? 'bg-emerald-500' : f.tone === 'down' ? 'bg-error' : 'bg-primary/60'"
+                    :style="'width:' + Math.min(100, Math.max(4, f.pct)) + '%'"></div>
+                </div>
+                <div
+                  class="font-label font-semibold tabular-nums w-12 text-right"
+                  :class="f.tone === 'up' ? 'text-emerald-700' : f.tone === 'down' ? 'text-error' : 'text-on-surface-variant'"
+                  x-text="f.value.toFixed(2)"></div>
+              </div>
+            </template>
+          </div>
+        </div>
+
+        <template x-if="active.reasoning && active.reasoning.length">
+          <div class="mt-5 space-y-1.5">
+            <div class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">Why</div>
+            <ul class="text-sm text-on-surface space-y-1">
+              <template x-for="line in active.reasoning" :key="line">
+                <li class="flex gap-2"><span class="text-on-surface-variant">•</span><span x-text="line"></span></li>
+              </template>
+            </ul>
+          </div>
+        </template>
+      </div>
+    </template>
+  </div>
+</div>
+{{end}}
